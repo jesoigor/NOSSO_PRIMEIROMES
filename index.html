@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>🫰BONEQUINHA🫰</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- responsivo -->
+  <style>
+    body {
+      background: radial-gradient(circle at top, #1a2a6c, #000);
+      font-family: 'Arial', sans-serif;
+      text-align: center;
+      color: #fff;
+      overflow: hidden;
+      height: 100vh;
+      margin: 0;
+    }
+    .star {
+      position: absolute;
+      width: 20px; height: 20px;
+      background: white;
+      border-radius: 50%;
+      cursor: pointer;
+      box-shadow: 0 0 8px white;
+      transition: transform 0.3s;
+    }
+    .star:hover {
+      transform: scale(1.3);
+    }
+    #name {
+      position: absolute;
+      bottom: 200px; /* mais alto ainda para não colidir */
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 1.3rem;
+      font-weight: bold;
+      line-height: 2rem;
+      max-width: 90vw;
+      word-wrap: break-word;
+    }
+    #final {
+      position: absolute;
+      bottom: 40px; /* mais baixo */
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 1.8rem;
+      display: none;
+      animation: fadeIn 2s forwards;
+      padding: 0 10px;
+    }
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+
+    /* Ajustes para dispositivos menores */
+    @media (max-width: 768px) {
+      .star {
+        width: 28px; height: 28px; /* maior para tocar no dedo */
+      }
+      #name {
+        font-size: 1.1rem;
+        bottom: 220px;
+      }
+      #final {
+        font-size: 1.5rem;
+        bottom: 30px;
+      }
+    }
+    @media (max-width: 480px) {
+      .star {
+        width: 32px; height: 32px;
+      }
+      #name {
+        font-size: 1rem;
+        bottom: 230px;
+      }
+      #final {
+        font-size: 1.3rem;
+        bottom: 25px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="name"></div>
+  <div id="final">💖 FELIZ UM MÊS DE NAMORO, MEU AMOR🫰! 💖</div>
+
+  <script>
+    const letters = [
+      ["C", "Carinhosa"],
+      ["R", "Radiante"],
+      ["I", "Incrível"],
+      ["S", "Sensível"],
+      ["T", "Talentosa"],
+      ["I", "Iluminada"],
+      ["E", "Especial"],
+      ["L", "Linda"],
+      ["L", "Leal"],
+      ["E", "Encantadora"],
+      ["M", "Maravilhosa"]
+    ];
+
+    let step = 0; // controla a ordem
+    const total = letters.length;
+    const body = document.body;
+
+    // cria estrelas aleatórias
+    for (let i = 0; i < total; i++) {
+      const star = document.createElement("div");
+      star.className = "star";
+      star.style.top = Math.random() * 75 + "vh";  // menos baixo, evita colidir
+      star.style.left = Math.random() * 90 + "vw";
+      body.appendChild(star);
+
+      star.onclick = function() {
+        if (step < total) {
+          // mostra a próxima letra na ordem
+          const div = document.createElement("div");
+          div.innerHTML = `${letters[step][0]} – ${letters[step][1]}`;
+          document.getElementById("name").appendChild(div);
+          step++;
+          star.remove();
+
+          // quando terminar todas
+          if (step === total) {
+            setTimeout(() => document.getElementById("final").style.display = "block", 1000);
+          }
+        }
+      }
+    }
+  </script>
+</body>
+</html>
